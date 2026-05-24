@@ -122,6 +122,7 @@ const T = {
 const PROJECTS = [
   {
     name: "ReservaPlus", url: "https://reservaplus.cl", roleKey: "role1",
+    img: "/reservaplus.jpg",
     desc: {
       es: "Plataforma SaaS de reservas online para profesionales independientes. Pagos con Flow (únicos y recurrentes), sincronización con Google Calendar, boletas electrónicas y recordatorios automáticos.",
       en: "SaaS booking platform for independent professionals. Flow payments (one-time & recurring), Google Calendar sync, e-invoicing and automatic reminders.",
@@ -130,6 +131,7 @@ const PROJECTS = [
   },
   {
     name: "PackGo", url: "https://packgo.cl", roleKey: "role2",
+    img: "/packgo.jpg",
     desc: {
       es: "Plataforma de cotización de mudanzas que conecta personas con empresas de transporte. Motor de cotización automática según volumen, distancia y tipo de servicio.",
       en: "Moving quote platform connecting people with transport companies. Automatic quoting engine based on volume, distance and service type.",
@@ -369,6 +371,12 @@ export default function App() {
                 <Reveal key={p.name} delay={i * 0.1}>
                   <a href={p.url} target="_blank" rel="noopener noreferrer">
                     <FFWindow className="qcard" style={{ padding: "32px 30px", cursor: "pointer" }}>
+                      {p.img && (
+                        <div style={{ marginBottom: 24, borderRadius: 6, overflow: "hidden", border: `1px solid ${C.goldDim}`, boxShadow: "0 6px 20px rgba(0,0,0,.35)" }}>
+                          <img src={p.img} alt={`Captura de ${p.name}`} loading="lazy"
+                            style={{ display: "block", width: "100%", height: "auto", objectFit: "cover" }} />
+                        </div>
+                      )}
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12 }}>
                         <div>
                           <span style={{ fontFamily: heading, fontSize: 11, color: C.garnet, letterSpacing: ".12em", textTransform: "uppercase", fontWeight: 700 }}>{t[p.roleKey]}</span>
